@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explicación de la función Sumar en JavaScript</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>🧮 Funciones que reciben y devuelven valores en JavaScript</h1>
+    <p>
+      En esta sección aprenderás cómo se crea una función que recibe datos, los procesa y devuelve un resultado.
+      Verás el código explicado paso a paso y podrás probarlo tú mismo.
+    </p>
+  </header>
+
+  <section class="explicacion">
+    <h2>🧠 1️⃣ Explicación general</h2>
+    <p>
+      En JavaScript, una <b>función</b> es un conjunto de instrucciones que realiza una tarea.  
+      Por ejemplo, si queremos que la computadora sume dos números, podemos crear una función llamada <code>sumar()</code>.
+    </p>
+  </section>
+
+  <section class="codigo">
+    <h2>💻 2️⃣ Código completo del ejemplo</h2>
+    <pre><code>
+// Esta función recibe dos valores y devuelve su suma
+function sumar(a, b) {
+  return a + b;
+}
+
+// Esta función obtiene los números desde la página,
+// valida que sean correctos y muestra el resultado.
+function sumarValores() {
+  // Se obtienen los elementos del HTML por su "id"
+  const campo1 = document.getElementById("num1");
+  const campo2 = document.getElementById("num2");
+  const resultado = document.getElementById("resultadoSuma");
+
+  // Si alguno no existe, se detiene la ejecución
+  if (!campo1 || !campo2 || !resultado) return;
+
+  // Se obtiene el texto dentro de los campos y se quitan los espacios
+  const n1 = campo1.value.trim();
+  const n2 = campo2.value.trim();
+
+  // Si algún campo está vacío, se muestra un aviso
+  if (n1 === "" || n2 === "") {
+    resultado.textContent = "⚠️ Escribe ambos números.";
+    resultado.style.color = "red";
+    mostrar("resultadoSuma");
+    return;
+  }
+
+  // Convierte los valores de texto a número
+  const num1 = parseFloat(n1);
+  const num2 = parseFloat(n2);
+
+  // Si no son números válidos, se muestra un error
+  if (isNaN(num1) || isNaN(num2)) {
+    resultado.textContent = "❌ Dato inválido: solo se permiten números.";
+    resultado.style.color = "red";
+    mostrar("resultadoSuma");
+  } else {
+    // Si todo está bien, llama a la función sumar() y muestra el resultado
+    const suma = sumar(num1, num2);
+    resultado.textContent = `✅ La suma de ${num1} + ${num2} es = ${suma}`;
+    resultado.style.color = "#1a5276";
+    mostrar("resultadoSuma");
+  }
+}
+    </code></pre>
+  </section>
+
+  <section class="explicacion-detallada">
+    <h2>🔍 3️⃣ Explicación paso a paso</h2>
+    <ul>
+      <li><b>function sumar(a, b)</b>: crea una función llamada <b>sumar</b> que recibe dos datos llamados <b>a</b> y <b>b</b>.</li>
+      <li><b>return a + b;</b>: indica que la función devolverá el resultado de sumar ambos valores.</li>
+      <li><b>sumarValores()</b>: es otra función que se encarga de tomar los datos escritos por el usuario en la página.</li>
+      <li><b>document.getElementById("num1")</b>: busca el cuadro de texto donde el usuario escribió el primer número.</li>
+      <li>Si el usuario deja un campo vacío o escribe algo que no es número, el programa muestra un mensaje de error en rojo.</li>
+      <li>Cuando los datos son correctos, llama a <b>sumar(num1, num2)</b> y muestra el resultado en pantalla.</li>
+    </ul>
+  </section>
+
+  <section class="interactivo">
+    <h2>🧩 4️⃣ Prueba el ejemplo</h2>
+    <p>
+      Escribe dos números y presiona el botón para ver cómo la función <code>sumar()</code> trabaja dentro de la función <code>sumarValores()</code>.
+    </p>
+    <div class="demo">
+      <input type="number" id="num1" placeholder="Número 1">
+      <input type="number" id="num2" placeholder="Número 2">
+      <button onclick="sumarValores()">Calcular suma</button>
+      <p id="resultadoSuma"></p>
+    </div>
+  </section>
+
+  <section class="reflexion">
+    <h2>📘 5️⃣ En resumen</h2>
+    <p>
+      - <b>sumar()</b> realiza la operación matemática.<br>
+      - <b>sumarValores()</b> recoge los datos de la página, valida que estén bien y muestra el resultado.<br>
+      - Este tipo de funciones son útiles porque separan la <b>lógica</b> (sumar) de la <b>interacción</b> con el usuario.
+    </p>
+  </section>
+
+  <nav>
+    <button class="menu-btn" onclick="window.location.href='index.html'">🏠 Volver al menú</button>
+    <a href="funciones_texto.html">Siguiente ➡</a>
+  </nav>
+
+  <footer>
+    <p>© 2025 Angel Yael Gómez Salazar — Tutorial Interactivo de JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

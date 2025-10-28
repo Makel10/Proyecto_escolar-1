@@ -1,0 +1,313 @@
+/*
+ * ESTILO.CSS: Retro Windows 95/98 Aesthetic
+ * Autor: Asistente Gemini (con base en la solicitud de Angel Yael Gómez Salazar)
+ */
+
+/* === 1. COLORES Y FUENTES BASE (Windows 95) === */
+:root {
+    --color-gris-claro: #C0C0C0; /* Fondo principal de la interfaz */
+    --color-gris-oscuro: #808080;
+    --color-azul-titulo: #000080; /* Azul marino de la barra de título */
+    --color-borde-claro: #FFFFFF; /* Borde de bisel (arriba/izquierda) */
+    --color-borde-oscuro: #000000; /* Borde de bisel (abajo/derecha) */
+    --color-superficie-hundida: #FFFFFF; /* Fondo de campos de texto, etc. */
+    --color-texto-principal: #000000;
+}
+
+/* Fuente retro/monospace para simular pixel art */
+body, button, input, textarea, pre {
+    font-family: 'Press Start 2P', 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    color: var(--color-texto-principal);
+}
+
+body {
+    background-color: var(--color-gris-claro);
+    padding: 20px;
+    margin: 0;
+}
+
+/* === 2. ESTILO DE CONTENEDOR PRINCIPAL Y SECCIONES === */
+
+/* Simula el marco principal de una aplicación */
+header, section, nav, footer {
+    /* Efecto 3D de Borde Elevado (Outset/Bevel) */
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--color-borde-claro) var(--color-gris-oscuro) var(--color-gris-oscuro) var(--color-borde-claro);
+    box-shadow: 1px 1px 0 var(--color-borde-oscuro), 2px 2px 0 var(--color-gris-claro), inset 1px 1px 0 var(--color-gris-claro);
+    background-color: var(--color-gris-claro);
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    background-color: var(--color-azul-titulo);
+    color: var(--color-borde-claro);
+    padding: 5px 10px;
+    margin: -15px -15px 15px -15px; /* Extiende a los bordes del contenedor */
+    font-size: 1.2em;
+    border-bottom: 2px solid var(--color-borde-oscuro);
+}
+
+h2, h3 {
+    font-size: 1em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--color-gris-oscuro);
+    padding-bottom: 5px;
+}
+
+/* === 3. ESTILO DE BOTONES Y CAMPOS DE ENTRADA === */
+
+/* Todos los elementos interactivos tienen el mismo estilo base */
+button, input[type="text"], input[type="number"], a.menu-btn, nav a:not(.menu-btn) {
+    /* Reseteo para aplicar el estilo retro */
+    appearance: none; 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: default; /* Puntero de ratón Win95 */
+}
+
+/* Estilo de Botón Elevado (Outset) */
+button, nav a:not(.menu-btn) {
+    background-color: var(--color-gris-claro);
+    padding: 4px 10px;
+    margin: 2px;
+    
+    /* Borde 3D Elevado */
+    border: 1px solid var(--color-borde-oscuro);
+    border-right-color: var(--color-borde-oscuro);
+    border-bottom-color: var(--color-borde-oscuro);
+    border-top-color: var(--color-borde-claro);
+    border-left-color: var(--color-borde-claro);
+    box-shadow: 1px 1px 0 var(--color-gris-oscuro);
+}
+
+/* Estado de Botón Presionado (Invertir el bisel a Inset) */
+button:active, nav a:not(.menu-btn):active {
+    /* Borde 3D Hundido */
+    border-color: var(--color-gris-oscuro) var(--color-borde-claro) var(--color-borde-claro) var(--color-gris-oscuro);
+    box-shadow: inset 1px 1px 0 var(--color-borde-oscuro);
+    padding: 5px 9px 3px 11px; /* Ajuste para simular que se mueve */
+}
+
+/* Estilo de Campo de Texto/Número Hundido (Inset) */
+input[type="text"], input[type="number"] {
+    background-color: var(--color-superficie-hundida);
+    padding: 3px;
+    margin: 5px 10px 5px 0;
+    width: 250px;
+    
+    /* Borde 3D Hundido (Inset) */
+    border: 1px solid var(--color-borde-oscuro);
+    border-top-color: var(--color-gris-oscuro); 
+    border-left-color: var(--color-gris-oscuro); 
+    border-right-color: var(--color-borde-claro);
+    border-bottom-color: var(--color-borde-claro);
+    box-shadow: inset 1px 1px 0 var(--color-gris-oscuro);
+}
+
+/* Estilos para el bloque de código (simula un campo de solo lectura) */
+pre {
+    background-color: var(--color-superficie-hundida);
+    padding: 10px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    /* Borde 3D Hundido (Igual que un input) */
+    border: 1px solid var(--color-borde-oscuro);
+    border-top-color: var(--color-gris-oscuro); 
+    border-left-color: var(--color-gris-oscuro); 
+    border-right-color: var(--color-borde-claro);
+    border-bottom-color: var(--color-borde-claro);
+    box-shadow: inset 1px 1px 0 var(--color-gris-oscuro);
+}
+
+/* === 4. CONTENEDOR DE EJEMPLO INTERACTIVO (DEMO/TARJETA) === */
+
+/* Este estilo aplica el bisel hundido para la zona de interacción */
+.demo, .tarjeta {
+    /* Borde 3D Hundido */
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--color-gris-oscuro) var(--color-borde-claro) var(--color-borde-claro) var(--color-gris-oscuro);
+    background-color: var(--color-superficie-hundida);
+    padding: 10px;
+    margin-top: 10px;
+}
+
+/* === 5. ESTILOS DE RESULTADOS Y ERRORES === */
+
+/* El código JavaScript está modificando el texto y color del p#salida, p#resultadoSuma, etc. */
+.demo p {
+    margin-top: 10px;
+    padding: 5px;
+    /* Efecto para simular un mensaje de sistema */
+    border-left: 5px solid var(--color-gris-oscuro); 
+}
+
+/* Estilos de los mensajes de error/advertencia */
+.demo p[style*="red"] {
+    /* Simula un mensaje de alerta: borde izquierdo rojo (solo si el JS no lo cambia) */
+    border-color: red !important; 
+    font-weight: bold;
+}
+
+/* Estilos para el efecto 'mostrar' (si lo necesitas, ajusta la animación) */
+.demo p {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+.demo p.visible {
+    opacity: 1;
+}
+
+/* === 6. OTROS ELEMENTOS Y NAVEGACIÓN === */
+
+nav {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    padding: 10px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--color-texto-principal);
+}
+
+footer {
+    text-align: center;
+    font-size: 0.8em;
+    color: var(--color-gris-oscuro);
+}
+
+/* Para la explicación de código */
+.explicacion-detallada li {
+    margin-bottom: 5px;
+}
+
+/* Para el código que usa la etiqueta <b> (para que no se vea tan gruesa la fuente pixelada) */
+b {
+    font-weight: 500;
+}
+
+
+
+
+
+/* === 7. ESTILO PARA VISOR DE IMAGEN RETRO (Clippy/Ms-Paint Viewer) === */
+
+.visor-imagen {
+    /* El contenedor principal actúa como el marco de la ventana */
+    width: fit-content; /* Se ajusta al tamaño de la imagen */
+    margin: 20px auto;
+    
+    /* Efecto 3D de Borde Elevado (igual que las secciones principales) */
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--color-borde-claro) var(--color-gris-oscuro) var(--color-gris-oscuro) var(--color-borde-claro);
+    box-shadow: 1px 1px 0 var(--color-borde-oscuro), 2px 2px 0 var(--color-gris-claro), inset 1px 1px 0 var(--color-gris-claro);
+    background-color: var(--color-gris-claro);
+    padding: 2px; /* Espacio mínimo alrededor del contenido */
+}
+
+.barra-titulo-imagen {
+    background-color: var(--color-azul-titulo);
+    color: var(--color-borde-claro);
+    padding: 2px 5px;
+    font-size: 1em;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-borde-oscuro);
+    margin-bottom: 2px; /* Separación de la imagen */
+}
+
+.boton-cerrar {
+    /* Estilo del botón "X" */
+    background-color: var(--color-gris-claro);
+    color: var(--color-borde-oscuro);
+    border: 1px solid var(--color-borde-oscuro);
+    padding: 0 4px;
+    line-height: 1;
+    font-size: 1.1em;
+    cursor: pointer;
+    
+    /* Efecto 3D de Botón Elevado pequeño */
+    border-top-color: var(--color-borde-claro);
+    border-left-color: var(--color-borde-claro);
+}
+
+.boton-cerrar:active {
+    /* Efecto Presionado */
+    border-color: var(--color-gris-oscuro) var(--color-borde-claro) var(--color-borde-claro) var(--color-gris-oscuro);
+    padding: 1px 3px 0 5px; /* Ajuste para simular que se hunde */
+}
+
+.visor-imagen img {
+    /* Estilo del área de visualización */
+    display: block;
+    max-width: 100%;
+    /* El borde 3D hundido para el área de imagen es opcional, pero añade más detalle */
+    border: 1px solid var(--color-gris-oscuro);
+    border-top-color: var(--color-gris-oscuro); 
+    border-left-color: var(--color-gris-oscuro); 
+    border-right-color: var(--color-borde-claro);
+    border-bottom-color: var(--color-borde-claro);
+}
+
+
+
+
+
+
+
+/* AJUSTE CSS para que la ventana siga al usuario */
+.visor-imagen {
+    position: fixed; /* Esto hace que siga al usuario (flote) */
+    bottom: 20px;    
+    right: 20px;     
+    z-index: 1000; 
+    /* ... el resto de estilos de borde 3D ... */
+}
+
+
+
+/* === ESTILO PARA CONTENEDOR DE BOTONES DENTRO DEL VISOR === */
+.botones-flotantes {
+    display: flex; /* Alinea los botones uno al lado del otro */
+    justify-content: space-around; /* Distribuye el espacio entre ellos */
+    padding-top: 5px; /* Pequeño espacio sobre los botones */
+    
+    /* Simula la línea de separación que hay en las ventanas de diálogo Win95 */
+    border-top: 1px solid var(--color-gris-oscuro); 
+    padding-bottom: 5px;
+    margin: 5px 0 0 0;
+}
+
+/* Ajusta los botones pequeños dentro de este contenedor */
+.botones-flotantes .boton {
+    margin: 0 2px;
+    padding: 2px 5px;
+    font-size: 0.9em; /* Los botones suelen ser un poco más pequeños */
+}
+
+
+
+/* AJUSTE CSS para que la ventana siga al usuario */
+.visor-imagen {
+    /* ... Tus estilos de posición y borde ... */
+}
+
+/* 🎯 AÑADE ESTE BLOQUE: Configuración inicial para ocultar la ventana */
+#visor-imagen-flotante {
+    display: none; /* <--- ESTO ES LO QUE LO OCULTA AL INICIO */
+    
+    /* Configuración de posición fija (flotante) */
+    position: fixed; 
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}

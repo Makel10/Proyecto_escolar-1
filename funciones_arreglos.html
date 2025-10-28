@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funciones con Arreglos — Tutorial Interactivo</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>📊 Funciones con Arreglos en JavaScript</h1>
+    <p>
+      En esta lección aprenderás qué son los <b>arreglos</b> (o listas) y cómo puedes usar funciones para trabajar con varios datos al mismo tiempo.  
+      Verás cómo agregar números, mostrarlos y calcular su promedio de manera interactiva.
+    </p>
+  </header>
+
+  <!-- SECCIÓN 1: explicación general -->
+  <section class="explicacion">
+    <h2>🧠 1️⃣ ¿Qué es un arreglo?</h2>
+    <p>
+      Un <b>arreglo</b> (también llamado lista) es como una caja que guarda varios valores juntos.  
+      Por ejemplo, puedes guardar varios números: <code>[5, 10, 8, 3]</code>.  
+      En JavaScript, los arreglos nos permiten almacenar datos y después recorrerlos o hacer operaciones con ellos.
+    </p>
+    <p>
+      En este ejemplo, el usuario puede ir escribiendo números y la página los irá guardando dentro de un arreglo llamado <code>numeros</code>.  
+      Luego una función calculará el <b>promedio</b> de todos ellos.
+    </p>
+  </section>
+
+  <!-- SECCIÓN 2: mostrar el código explicado -->
+  <section class="codigo">
+    <h2>💻 2️⃣ Código que hace funcionar el ejemplo</h2>
+    <pre><code>
+// === 4. Funciones con arreglos ===
+let numeros = []; // Aquí guardamos todos los números que el usuario va agregando
+
+function agregarNumero() {
+  const campo = document.getElementById("numeroArreglo");
+  const lista = document.getElementById("listaNumeros");
+
+  if (!campo || !lista) return;
+
+  const valor = campo.value.trim(); // Leemos el número que el usuario escribió
+
+  if (valor === "") {
+    lista.textContent = "⚠️ Escribe un número antes de agregar.";
+    lista.style.color = "red";
+    mostrar("listaNumeros");
+    return;
+  }
+
+  const numero = parseFloat(valor); // Convertimos el texto en número
+  if (isNaN(numero)) {
+    lista.textContent = "❌ Dato inválido: solo se aceptan números.";
+    lista.style.color = "red";
+  } else {
+    // Si es un número válido, lo guardamos en el arreglo
+    numeros.push(numero);
+    // Mostramos todos los números agregados
+    lista.textContent = `📋 Números actuales: [${numeros.join(", ")}]`;
+    lista.style.color = "#1a5276";
+    campo.value = ""; // Limpiamos el cuadro de texto
+  }
+  mostrar("listaNumeros");
+}
+
+function calcularPromedio() {
+  const salida = document.getElementById("resultadoPromedio");
+
+  if (!salida) return;
+
+  if (numeros.length === 0) {
+    salida.textContent = "⚠️ Agrega al menos un número antes de calcular.";
+    salida.style.color = "red";
+  } else {
+    // reduce() suma todos los elementos del arreglo
+    const suma = numeros.reduce((a, b) => a + b, 0);
+    // Se divide la suma entre la cantidad de números
+    const promedio = suma / numeros.length;
+    salida.textContent = `✅ Promedio: ${promedio.toFixed(2)}`;
+    salida.style.color = "#1a5276";
+  }
+  mostrar("resultadoPromedio");
+}
+
+function reiniciarLista() {
+  numeros = []; // Vacía el arreglo
+  document.getElementById("listaNumeros").textContent = "Lista vacía.";
+  document.getElementById("resultadoPromedio").textContent = "";
+}
+    </code></pre>
+  </section>
+
+  <!-- SECCIÓN 3: explicación detallada -->
+  <section class="explicacion-detallada">
+    <h2>🔍 3️⃣ Explicación paso a paso</h2>
+    <ul>
+      <li><b>let numeros = [];</b> crea un arreglo vacío donde se irán guardando los números que el usuario escriba.</li>
+      <li><b>agregarNumero()</b> lee el valor del campo, valida si es un número y lo añade al arreglo.</li>
+      <li><b>numeros.push(numero)</b> agrega un nuevo valor al final del arreglo.</li>
+      <li><b>numeros.join(", ")</b> muestra los elementos del arreglo separados por comas.</li>
+      <li><b>calcularPromedio()</b> usa <b>reduce()</b> para sumar todos los elementos y divide entre la cantidad total.</li>
+      <li><b>promedio.toFixed(2)</b> redondea el resultado a dos decimales.</li>
+      <li><b>reiniciarLista()</b> vacía el arreglo y limpia el contenido mostrado.</li>
+      <li><b>mostrar()</b> aplica el efecto visual de aparición al texto.</li>
+    </ul>
+  </section>
+
+  <!-- SECCIÓN 4: TU EJEMPLO ORIGINAL INTACTO -->
+  <section class="tarjeta">
+    <h2>🧩 4️⃣ Prueba el ejemplo tú mismo</h2>
+    <p>Agrega varios números para calcular el promedio. También puedes reiniciar la lista.</p>
+
+    <!-- === TU EJEMPLO ORIGINAL TAL CUAL === -->
+    <input type="number" id="numeroArreglo" placeholder="Número">
+    <button onclick="agregarNumero()">Agregar</button>
+    <button onclick="calcularPromedio()">Calcular promedio</button>
+    <button onclick="reiniciarLista()">🔄 Reiniciar lista</button>
+
+    <p id="listaNumeros"></p>
+    <p id="resultadoPromedio"></p>
+    <!-- === FIN DE TU EJEMPLO ORIGINAL === -->
+  </section>
+
+  <!-- SECCIÓN 5: resumen -->
+  <section class="reflexion">
+    <h2>📘 5️⃣ En resumen</h2>
+    <ul>
+      <li>Los <b>arreglos</b> guardan varios valores en una sola variable.</li>
+      <li>Las funciones pueden agregar, procesar o borrar datos de un arreglo.</li>
+      <li>El método <b>reduce()</b> permite sumar todos los elementos de forma sencilla.</li>
+      <li>Esta página combina la lógica de JavaScript con la interactividad del usuario.</li>
+    </ul>
+  </section>
+
+  <!-- navegación -->
+  <nav>
+    <a href="funciones_texto.html">⬅ Anterior</a>
+    <button class="menu-btn" onclick="window.location.href='index.html'">🏠 Volver al menú</button>
+  </nav>
+
+  <footer>
+    <p>© 2025 Angel Yael Gómez Salazar — Tutorial Interactivo de JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial de Funciones en JavaScript</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>👋 Bienvenido al Tutorial de Funciones en JavaScript</h1>
+    <p>
+      Este tutorial te enseñará, paso a paso y con ejemplos sencillos, cómo funcionan las funciones en JavaScript.  
+      Aquí comenzarás con una función muy simple: una que te saluda cuando escribes tu nombre.  
+      Aprenderás cómo recibe datos, los valida y muestra un mensaje personalizado.
+    </p>
+  </header>
+
+  <!-- SECCIÓN 1: explicación general -->
+  <section class="explicacion">
+    <h2>🧠 1️⃣ ¿Qué es una función?</h2>
+    <p>
+      Una <b>función</b> es un conjunto de instrucciones que la computadora ejecuta cuando se le llama.  
+      Es como una receta: le das ingredientes (datos) y te devuelve un resultado (una acción o respuesta).  
+      En este primer ejemplo, la función toma tu nombre y muestra un saludo en pantalla.
+    </p>
+  </section>
+
+  <!-- SECCIÓN 2: código mostrado -->
+  <section class="codigo">
+    <h2>💻 2️⃣ Código que se usa en este ejemplo</h2>
+    <pre><code>
+// === 1. Función de saludo ===
+function saludarUsuario() {
+  const nombre = document.getElementById("nombre").value.trim();
+  const salida = document.getElementById("salida");
+
+  if (!salida) return; // evita error si no existe ese id
+
+  if (nombre === "") {
+    salida.textContent = "⚠️ Por favor, escribe tu nombre.";
+    salida.style.color = "red";
+  } 
+  else if (/\d/.test(nombre)) {
+    salida.textContent = "❌ Dato inválido: el nombre no debe contener números.";
+    salida.style.color = "red";
+  } 
+  else {
+    salida.textContent = `👋 ¡Hola ${nombre}! Bienvenido al tutorial de funciones.`;
+    salida.style.color = "#1a5276";
+  }
+  mostrar("salida");
+}
+    </code></pre>
+  </section>
+
+  <!-- SECCIÓN 3: explicación paso a paso -->
+  <section class="explicacion-detallada">
+    <h2>🔍 3️⃣ Explicación paso a paso</h2>
+    <ul>
+      <li><b>document.getElementById("nombre")</b>: busca el cuadro donde el usuario escribió su nombre.</li>
+      <li><b>.value.trim()</b>: obtiene el texto y elimina los espacios vacíos al inicio o al final.</li>
+      <li><b>if (!salida) return;</b>: evita errores si el elemento con id "salida" no existe.</li>
+      <li><b>if (nombre === "")</b>: si no se escribió nada, muestra un mensaje de advertencia.</li>
+      <li><b>/\d/.test(nombre)</b>: comprueba si el nombre contiene números (dato inválido).</li>
+      <li><b>textContent</b>: muestra un mensaje dentro del elemento con id "salida".</li>
+      <li><b>style.color</b>: cambia el color del texto (rojo si hay error, azul si está correcto).</li>
+      <li><b>mostrar("salida")</b>: activa una animación visual para que el texto aparezca suavemente.</li>
+    </ul>
+  </section>
+
+  <!-- SECCIÓN 4: tu ejemplo original intacto -->
+  <section class="tarjeta">
+    <h2>🧩 4️⃣ Prueba el ejemplo tú mismo</h2>
+    <p>
+      Escribe tu nombre en el cuadro de texto y presiona el botón “Saludar”.  
+      La función verificará que el nombre sea válido y mostrará un mensaje personalizado.
+    </p>
+
+    <!-- === TU EJEMPLO ORIGINAL === -->
+    <div class="demo">
+      <input type="text" id="nombre" placeholder="Escribe tu nombre aquí">
+      <button onclick="saludarUsuario()">Saludar</button>
+      <p id="salida"></p>
+    </div>
+    <!-- === FIN DE TU EJEMPLO ORIGINAL === -->
+  </section>
+
+  <!-- SECCIÓN 5: resumen final -->
+  <section class="reflexion">
+    <h2>📘 5️⃣ En resumen</h2>
+    <ul>
+      <li>Las funciones permiten automatizar tareas dentro de una página web.</li>
+      <li>Este ejemplo muestra cómo validar datos de un usuario y responder de forma dinámica.</li>
+      <li>Con JavaScript puedes crear interacciones más personalizadas y útiles.</li>
+    </ul>
+  </section>
+
+  <!-- SECCIÓN 6: enlaces a los demás ejemplos -->
+  <nav>
+    <h3>🌐 Explora más ejemplos:</h3>
+    <a href="funciones_basicas.html">Funciones básicas ➕</a>
+    <a href="funciones_texto.html">Funciones con texto ✍️</a>
+    <a href="funciones_arreglos.html">Funciones con arreglos 📊</a>
+  </nav>
+
+  <footer>
+    <p>© 2025 Angel Yael Gómez Salazar — Tutorial Interactivo de JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+   
+
+
+
+
+
+<div class="visor-imagen" id="visor-imagen-flotante">
+    
+    <div class="barra-titulo-imagen">
+        <span>Assistant</span>
+        <button 
+            class="boton-cerrar" 
+            onclick="ocultarVentana('visor-imagen-flotante')"
+        >×</button>
+    </div>
+    
+    <img 
+        src="Imagen de WhatsApp 2025-10-27 a las 23.33.47_c2608221.jpg" 
+        alt="Imagen del proyecto" 
+        style="background-color: #E0E0E0;"
+    >
+</div>

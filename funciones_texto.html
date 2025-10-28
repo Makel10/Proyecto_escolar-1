@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funciones con Texto — Tutorial Interactivo</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>✍️ Funciones que procesan texto en JavaScript</h1>
+    <p>
+      En esta sección aprenderás cómo funciona una función que trabaja con texto.  
+      Este ejemplo te enseñará a leer lo que el usuario escribe, validarlo y transformarlo.
+    </p>
+  </header>
+
+  <!-- SECCIÓN 1: explicación general -->
+  <section class="explicacion">
+    <h2>🧠 1️⃣ ¿Qué hace esta función?</h2>
+    <p>
+      Esta función toma el texto que el usuario escribe en un cuadro, revisa si es válido  
+      (que no esté vacío ni contenga solo números) y después muestra el texto en <b>mayúsculas</b>  
+      junto con la <b>cantidad de letras</b> que contiene.  
+      Es una forma práctica de aprender cómo JavaScript puede analizar y modificar texto.
+    </p>
+  </section>
+
+  <!-- SECCIÓN 2: código original mostrado -->
+  <section class="codigo">
+    <h2>💻 2️⃣ Código que se utiliza en este ejemplo</h2>
+    <pre><code>
+// Función que procesa el texto ingresado por el usuario
+function procesarTexto() {
+  const entrada = document.getElementById("texto");
+  const salida = document.getElementById("textoProcesado");
+
+  if (!entrada || !salida) return;
+
+  const texto = entrada.value.trim();
+
+  if (texto === "") {
+    salida.textContent = "⚠️ Escribe un texto para procesar.";
+    salida.style.color = "red";
+  } 
+  else if (/^\d+$/.test(texto)) {
+    salida.textContent = "❌ Dato inválido: Solo acepta texto.";
+    salida.style.color = "red";
+  } 
+  else {
+    const mayus = texto.toUpperCase();
+    const longitud = texto.length;
+    salida.textContent = `📝 Texto en mayúsculas: ${mayus} | Longitud: ${longitud} caracteres.`;
+    salida.style.color = "#1a5276";
+  }
+  mostrar("textoProcesado");
+}
+    </code></pre>
+  </section>
+
+  <!-- SECCIÓN 3: explicación línea por línea -->
+  <section class="explicacion-detallada">
+    <h2>🔍 3️⃣ Explicación paso a paso</h2>
+    <ul>
+      <li><b>document.getElementById("texto")</b>: busca el cuadro donde el usuario escribió algo.</li>
+      <li><b>document.getElementById("textoProcesado")</b>: selecciona el espacio donde se mostrará el resultado.</li>
+      <li><b>texto.trim()</b>: elimina los espacios vacíos al inicio y al final.</li>
+      <li><b>if (texto === "")</b>: si el usuario no escribió nada, muestra un aviso.</li>
+      <li><b>/^\d+$/.test(texto)</b>: comprueba si el texto son solo números; si lo son, marca error.</li>
+      <li><b>texto.toUpperCase()</b>: convierte el texto a mayúsculas.</li>
+      <li><b>texto.length</b>: cuenta cuántos caracteres tiene el texto.</li>
+      <li><b>mostrar("textoProcesado")</b>: aplica un pequeño efecto visual para mostrar el resultado.</li>
+    </ul>
+  </section>
+
+  <!-- SECCIÓN 4: tu ejemplo original intacto -->
+  <section class="tarjeta">
+    <h2>🧩 4️⃣ Prueba el ejemplo tú mismo</h2>
+    <p>Escribe algo en el cuadro y observa cómo la función lo analiza y transforma:</p>
+
+    <!-- === TU EJEMPLO ORIGINAL === -->
+    <input type="text" id="texto" placeholder="Escribe algo">
+    <button onclick="procesarTexto()">Procesar texto</button>
+
+    <p id="textoProcesado"></p>
+    <!-- === FIN DE TU EJEMPLO ORIGINAL === -->
+  </section>
+
+  <!-- SECCIÓN 5: resumen final -->
+  <section class="reflexion">
+    <h2>📘 5️⃣ En resumen</h2>
+    <ul>
+      <li>Esta función enseña cómo manipular texto con JavaScript.</li>
+      <li>Aprendiste a validar lo que el usuario escribe y mostrar mensajes claros.</li>
+      <li>También viste cómo transformar el texto y mostrarlo en pantalla.</li>
+    </ul>
+  </section>
+
+  <!-- Navegación -->
+  <nav>
+    <a href="funciones_basicas.html">⬅ Anterior</a>
+    <button class="menu-btn" onclick="window.location.href='index.html'">🏠 Volver al menú</button>
+    <a href="funciones_arreglos.html">Siguiente ➡</a>
+  </nav>
+
+  <footer>
+    <p>© 2025 Angel Yael Gómez Salazar — Tutorial Interactivo de JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
